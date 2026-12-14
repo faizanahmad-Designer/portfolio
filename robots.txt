@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://faizan-ahmad.pages.dev/sitemap.xml
