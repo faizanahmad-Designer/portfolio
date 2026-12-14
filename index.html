@@ -115,7 +115,7 @@ section{position:relative;padding-block:clamp(72px,9vw,128px)}
 
 <!-- HERO -->
 <style>
-.hero{min-height:100svh;padding:0;display:grid;place-items:center;overflow:hidden;--mx:0;--my:0;--sy:0}
+.hero{min-height:100svh;padding:0;display:grid;place-items:center;overflow:hidden;--mx:0;--my:0;--sy:0;--pw:clamp(220px,min(34vw,56svh),520px)}
 .js .stage{transform:scale(1.14);filter:blur(10px);opacity:0;transition:transform 2.2s var(--ease),filter 1.6s var(--ease),opacity 1.2s ease}
 .js .ready .stage{transform:none;filter:none;opacity:1}
 .portrait,.glow{will-change:transform}
@@ -125,7 +125,7 @@ section{position:relative;padding-block:clamp(72px,9vw,128px)}
 .ring{position:absolute;left:50%;top:50%;width:min(560px,44vw);aspect-ratio:1;transform:translate(-50%,-46%) translate(calc(var(--mx)*10px),calc(var(--my)*8px));pointer-events:none;opacity:.55}
 .ring svg{width:100%;height:100%;animation:spin 60s linear infinite;overflow:visible}
 @keyframes spin{to{transform:rotate(360deg)}}
-.portrait{position:relative;z-index:2;width:clamp(280px,34vw,520px);aspect-ratio:4/5;margin-top:4vh;transform:translate(calc(var(--mx)*8px),calc(var(--my)*6px + var(--sy)*38vh)) scale(calc(1 - var(--sy)*.08));opacity:calc(1 - var(--sy)*.7);-webkit-mask-image:linear-gradient(to bottom,#000 58%,transparent 96%);mask-image:linear-gradient(to bottom,#000 58%,transparent 96%)}
+.portrait{position:relative;z-index:2;width:var(--pw);aspect-ratio:4/5;margin-top:4vh;transform:translate(calc(var(--mx)*8px),calc(var(--my)*6px + var(--sy)*38vh)) scale(calc(1 - var(--sy)*.08));opacity:calc(1 - var(--sy)*.7);-webkit-mask-image:linear-gradient(to bottom,#000 58%,transparent 96%);mask-image:linear-gradient(to bottom,#000 58%,transparent 96%)}
 .portrait img{width:100%;height:100%;object-fit:contain;object-position:50% 0;filter:drop-shadow(-10px 0 22px rgba(255,96,32,.35)) drop-shadow(10px 0 22px rgba(42,75,255,.35))}
 .portrait .ph{display:none;position:absolute;inset:0;overflow:hidden;-webkit-mask-image:radial-gradient(80% 70% at 50% 45%,#000 55%,transparent 100%);mask-image:radial-gradient(80% 70% at 50% 45%,#000 55%,transparent 100%)}
 .portrait.empty img{display:none}
@@ -137,7 +137,7 @@ section{position:relative;padding-block:clamp(72px,9vw,128px)}
 .portrait.empty .ph{display:block}
 .ph svg{position:absolute;inset:auto 0 0;width:100%;height:88%}
 .ph span{position:absolute;left:18%;right:18%;bottom:30%;z-index:2;padding:8px 10px;border:1px dashed rgba(255,255,255,.55);border-radius:10px;font-size:12px;line-height:1.35;color:#fff;background:rgba(0,0,0,.35);text-align:center}
-.h-title{position:absolute;z-index:3;top:calc(50% - min(25vw,330px));left:0;right:0;text-align:center;margin:0;font-size:clamp(44px,6.6vw,112px);letter-spacing:.08em;font-weight:600;transform:translateY(calc(var(--sy)*-40px));color:var(--ink);text-shadow:0 0 30px rgba(255,120,60,.25)}
+.h-title{position:absolute;z-index:3;top:max(58px,calc(50% + 2vh - var(--pw)*.625 + var(--pw)*.04 - .95em));left:0;right:0;text-align:center;margin:0;font-size:clamp(40px,min(6.6vw,11svh),112px);letter-spacing:.08em;font-weight:600;transform:translateY(calc(var(--sy)*-40px));color:var(--ink);text-shadow:0 0 30px rgba(255,120,60,.25)}
 .h-title span{display:inline-block}
 .side{position:absolute;z-index:3;top:52%;font-size:13px;color:var(--ink);display:flex;flex-direction:column;gap:4px}
 .side small{color:var(--dim);font-size:12px}
@@ -147,7 +147,7 @@ section{position:relative;padding-block:clamp(72px,9vw,128px)}
 .scrollhint i{width:1px;height:34px;background:linear-gradient(var(--ink),transparent);animation:drop 2s var(--ease) infinite}
 @keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 .hero .tags{position:absolute;right:var(--pad);bottom:34px;font-size:12px;color:var(--dim);text-align:right}
-@media(max-width:900px){.ring{width:76vw}.portrait{width:56vw}.h-title{top:calc(50% - 45vw);font-size:8.6vw}}
+@media(max-width:900px){.ring{width:76vw}.hero{--pw:clamp(220px,min(56vw,56svh),520px)}.h-title{font-size:min(8.6vw,11svh)}}
 @media(max-width:700px){
  .stage{min-height:640px;display:block;padding-top:96px}
  .h-title{position:relative;top:auto;font-size:clamp(46px,15.5vw,80px);line-height:.92}
