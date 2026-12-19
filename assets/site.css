@@ -468,3 +468,7 @@ footer{margin-top:0}
 .js.pt-in .pt{opacity:0;animation:none}
 .js.pt-out .pt{opacity:1;visibility:visible;animation:none;transition-duration:.38s}
 @media (prefers-reduced-motion: reduce){.pt{display:none}}
+
+/* header stays readable once content scrolls under it */
+.top::before{content:"";position:absolute;inset:0 0 auto;height:92px;z-index:-1;background:linear-gradient(to bottom,rgba(6,6,6,.96) 50%,transparent);opacity:0}
+@supports(animation-timeline:scroll()){.top::before{animation:topfade linear both;animation-timeline:scroll(root);animation-range:40px 260px}@keyframes topfade{to{opacity:1}}}
