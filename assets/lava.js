@@ -6,21 +6,24 @@
   cv.className = 'lava-gl'; cv.setAttribute('aria-hidden', 'true');
   const gl = cv.getContext('webgl', { antialias: false, alpha: false, premultipliedAlpha: false, powerPreference: 'low-power' });
   if (!gl) return;
+  // Phones run mediump at 16 bits, which flattens the noise to black: require highp, else keep the CSS glow.
+  const hp = gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER, gl.HIGH_FLOAT);
+  if (!hp || !hp.precision) return;
   const vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
-  const fs = `precision mediump float;
+  const fs = `precision highp float;
 uniform vec2 r;uniform float t;uniform float k;uniform vec2 m;uniform float mi;
-float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float h(vec2 p){vec3 a=fract(vec3(p.xyx)*.1031);a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
  return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
 void main(){
- vec2 uv=gl_FragCoord.xy/r.xy;vec2 asp=vec2(r.x/r.y,1.);vec2 p=uv*asp*1.6;
+ vec2 uv=gl_FragCoord.xy/r.xy;vec2 asp=vec2(r.x/r.y,1.);float port=step(r.x,r.y);vec2 p=uv*asp*mix(1.6,2.5,port);
  vec2 d=(uv-m)*asp;float fall=exp(-dot(d,d)*9.)*mi;
  p+=vec2(-d.y,d.x)*fall*2.2-d*fall*.8;
  float T=t*.045;
  vec2 q=vec2(fbm(p+vec2(0.,T)),fbm(p+vec2(5.2,1.3)-T*.8));
  vec2 w=vec2(fbm(p+3.5*q+vec2(1.7,9.2)+T*.6),fbm(p+3.5*q+vec2(8.3,2.8)-T*.5));
- float f=fbm(p+3.2*w);
+ float f=fbm(p+3.2*w)+mix(-.04,.03,port);
  float blob=smoothstep(.48,.82,f);
  float core=smoothstep(.70,.95,f);
  vec3 c=vec3(.016,.012,.012);
@@ -32,6 +35,8 @@ void main(){
  c+=vec3(1.,.42,.14)*fall*.32*(.4+blob);
  float vig=smoothstep(1.25,.25,length(uv-vec2(.45,.5)));
  c*=mix(.55,1.,vig);
+ // portrait: keep the hero text side darker so the heading stays readable
+ c*=mix(1.,mix(.34,1.,smoothstep(.15,.95,uv.x+abs(uv.y-.45)*.9)),port);
  gl_FragColor=vec4(c*k,1.);
 }`;
   const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; };
