@@ -65,7 +65,7 @@ section{position:relative;padding-block:clamp(72px,9vw,128px)}
 </style>
 <style>/* header stays readable once content scrolls under it */
 .top::before{content:"";position:absolute;inset:0 0 auto;height:92px;z-index:-1;background:linear-gradient(to bottom,rgba(6,6,6,.96) 50%,transparent);opacity:0}
-@supports(animation-timeline:scroll()){.top::before{animation:topfade linear both;animation-timeline:scroll(root);animation-range:40px 260px}@keyframes topfade{to{opacity:1}}}</style>
+</style>
 <style>.skip{position:fixed;left:16px;top:-80px;z-index:10000;padding:12px 20px;border-radius:999px;background:#f2eee7;color:#0a0a0a;font-weight:600;text-decoration:none}.skip:focus{top:16px}</style>
 <style>.legal{align-items:center}.legal .pp{text-decoration:underline;text-underline-offset:3px;padding-block:12px}.legal .pp:hover{color:var(--ink)}</style>
 </head>
@@ -882,6 +882,12 @@ footer{margin-top:0}
 @media (max-width:700px){.rows div{font-size:14px;grid-template-columns:72px minmax(0,1fr) auto}.rows a{overflow-wrap:normal;white-space:nowrap}}
 
 @media (max-width:400px){.rows div button{padding:5px 9px;font-size:12px}.rows div{gap:8px}}
+
+.top::before{transition:opacity .35s}.scrolled .top::before{opacity:1}
+/* hero lines: room for letters like g, p, y */
+.hero .hh .ln{padding-bottom:0;margin-bottom:-.14em}.hero .hh .ln>span{padding-bottom:.2em}
+/* phones: keep the service pages reachable from the footer */
+@media(max-width:800px){footer .fgrid>div:nth-child(2){display:block;grid-column:1/-1}footer .fgrid>div:nth-child(2) li:nth-child(-n+4){display:none}}
 </style>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "20a02aa36dee45bc8c563b96b72675ae"}'></script><!-- End Cloudflare Web Analytics -->
 </body>

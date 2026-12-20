@@ -4,6 +4,8 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show); else show();
   setTimeout(() => d.classList.add('pt-in'), 1200);
   addEventListener('pageshow', e => { if (e.persisted) { d.classList.remove('pt-out'); d.classList.add('pt-in'); } });
+  const top = () => d.classList.toggle('scrolled', scrollY > 60);
+  addEventListener('scroll', top, { passive: true }); top();
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href]');
