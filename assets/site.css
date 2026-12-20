@@ -476,3 +476,7 @@ footer{margin-top:0}
 .hero .hh .ln{padding-bottom:0;margin-bottom:-.14em}.hero .hh .ln>span{padding-bottom:.2em}
 /* phones: keep the service pages reachable from the footer */
 @media(max-width:800px){footer .fgrid>div:nth-child(2){display:block;grid-column:1/-1}footer .fgrid>div:nth-child(2) li:nth-child(-n+4){display:none}}
+/* smoother scrolling: nothing animates off screen, no live blur on phones */
+.grain{animation:none}
+.offs,.offs *,.offs::before,.offs *::before,.offs *::after{animation-play-state:paused!important}
+@media(pointer:coarse){.glass,.badge,.pb.ol{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.pill{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(14,14,14,.94)}.badge{background:rgba(0,0,0,.72)}}

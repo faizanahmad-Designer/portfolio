@@ -56,9 +56,13 @@ void main(){
     const v = Math.hypot(nx - tx, ny - ty);
     tx = nx; ty = ny; ti = Math.min(1, ti + v * 6 + .05); lastMove = performance.now(); go();
   }, { passive: true });
-  const SCALE = .42;
+  const touch = matchMedia('(pointer: coarse)').matches;
+  const SCALE = touch ? .32 : .42;
+  let vw = innerWidth, vh = innerHeight, lastScroll = 0;
+  // Lighter while the page moves, so scrolling gets the GPU first.
+  const gap = now => now - lastScroll < 160 ? (touch ? 160 : 50) : (touch ? 50 : 33);
   function size() {
-    const w = Math.max(1, Math.round(innerWidth * SCALE)), h = Math.max(1, Math.round(innerHeight * SCALE));
+    const w = Math.max(1, Math.round(vw * SCALE)), h = Math.max(1, Math.round(vh * SCALE));
     if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); }
     gl.uniform2f(uR, w, h);
   }
@@ -71,7 +75,7 @@ void main(){
   };
   function draw(now) {
     raf = 0;
-    if (now - last < 33) { raf = requestAnimationFrame(draw); return; }
+    if (now - last < gap(now)) { raf = requestAnimationFrame(draw); return; }
     last = now;
     k += (glow() - k) * .12;
     gl.uniform1f(uT, (now - start) / 1000);
@@ -86,8 +90,12 @@ void main(){
   document.body.prepend(cv);
   size();
   document.documentElement.classList.add('gl');
-  addEventListener('resize', () => { size(); go(); });
-  addEventListener('scroll', () => { if (RM) { k = glow(); draw(performance.now() + 99); } }, { passive: true });
+  addEventListener('resize', () => {
+    // A phone's address bar sliding away fires resize on every scroll: ignore small height-only changes.
+    if (innerWidth === vw && Math.abs(innerHeight - vh) < 180) return;
+    vw = innerWidth; vh = innerHeight; size(); go();
+  });
+  addEventListener('scroll', () => { lastScroll = performance.now(); if (RM) { k = glow(); draw(performance.now() + 99); } }, { passive: true });
   document.addEventListener('visibilitychange', go);
   cv.addEventListener('webglcontextlost', e => { e.preventDefault(); document.documentElement.classList.remove('gl'); cv.remove(); });
   if (RM) { k = glow(); draw(performance.now() + 99); } else go();

@@ -653,15 +653,14 @@ const navIo = new IntersectionObserver(es => es.forEach(e => {
 /* ---------- scroll-driven effects ---------- */
 const atmos = $('.atmos');
 const hero = $('#hero'), trk = $('#trk'), stepsEl = $('#steps');
-let ticking = false;
+let ticking = false, lit = -1;
 function onScroll() {
   ticking = false;
   const vh = innerHeight;
-  if (!RM) hero.style.setProperty('--sy', Math.min(1, scrollY / vh).toFixed(3));
   const r = st.getBoundingClientRect();
   const p = Math.max(0, Math.min(1, (vh * .85 - r.top) / (r.height + vh * .35)));
   const n = Math.round(p * ws.length);
-  ws.forEach((w, i) => w.classList.toggle('lit', RM || i < n));
+  if (n !== lit) { lit = n; ws.forEach((w, i) => w.classList.toggle('lit', RM || i < n)); }
   const s = stepsEl.getBoundingClientRect();
   trk.parentNode.style.setProperty('--p', Math.max(0, Math.min(1, (vh * .8 - s.top) / (s.height * .9))).toFixed(3));
   atmos.classList.toggle('on', scrollY > vh * .5);
@@ -888,6 +887,10 @@ footer{margin-top:0}
 .hero .hh .ln{padding-bottom:0;margin-bottom:-.14em}.hero .hh .ln>span{padding-bottom:.2em}
 /* phones: keep the service pages reachable from the footer */
 @media(max-width:800px){footer .fgrid>div:nth-child(2){display:block;grid-column:1/-1}footer .fgrid>div:nth-child(2) li:nth-child(-n+4){display:none}}
+/* smoother scrolling: nothing animates off screen, no live blur on phones */
+.grain{animation:none}
+.offs,.offs *,.offs::before,.offs *::before,.offs *::after{animation-play-state:paused!important}
+@media(pointer:coarse){.glass,.badge,.pb.ol{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.pill{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(14,14,14,.94)}.badge{background:rgba(0,0,0,.72)}}
 </style>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "20a02aa36dee45bc8c563b96b72675ae"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
