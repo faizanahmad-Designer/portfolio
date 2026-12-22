@@ -3,7 +3,7 @@
 @font-face{font-family:'Inter Tight';src:url(fonts/inter-tight-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap}
 
 
-:root{color-scheme:dark;--bg:#060606;--ink:#f2eee7;--mute:rgba(242,238,231,.6);--dim:rgba(242,238,231,.56);--line:rgba(255,255,255,.12);--glass:rgba(255,255,255,.055);--ember:#ff4a1c;--flame:#ff8a3d;--volt:#2a4bff;--dot:'Doto',ui-monospace,monospace;--sans:'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif;--pad:clamp(18px,4vw,56px);--max:1320px;--ease:cubic-bezier(.2,.7,.1,1)}
+:root{color-scheme:dark;--bg:#060606;--ink:#f2eee7;--mute:rgba(242,238,231,.6);--dim:rgba(242,238,231,.56);--line:rgba(255,255,255,.12);--glass:rgba(255,255,255,.055);--ember:#ff4a1c;--flame:#ff8a3d;--volt:#2a4bff;--dot:'Doto',ui-monospace,monospace;--sans:'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif;--pad:clamp(18px,4vw,56px);--max:clamp(1320px,88vw,1560px);--edge:max(var(--pad),calc((100% - var(--max))/2));--ease:cubic-bezier(.2,.7,.1,1)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:24px;background:var(--bg)}
 body{margin:0;background:transparent;color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -80,7 +80,7 @@ section{position:relative;padding-block:clamp(72px,9vw,128px)}
 
 
 
-.top{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px var(--pad);font-size:13px;pointer-events:none}
+.top{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px var(--edge);font-size:13px;pointer-events:none}
 .top>*{pointer-events:auto}
 .top .brand{font-weight:600;letter-spacing:-.01em}
 .top .mid{color:var(--mute)}
@@ -104,7 +104,7 @@ section{position:relative;padding-block:clamp(72px,9vw,128px)}
 .hv{position:absolute;inset:0;z-index:0}
 .hv video{width:100%;height:100%;object-fit:cover;object-position:62% 30%;display:block}
 .hero .veil{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(11,11,13,.85) 0%,rgba(11,11,13,.45) 38%,transparent 58%),linear-gradient(to bottom,rgba(11,11,13,.35),transparent 20%,transparent 72%,rgba(11,11,13,.85))}
-.hgrid{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;gap:26px;padding:110px var(--pad) 120px;max-width:min(720px,52vw)}
+.hgrid{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;gap:26px;padding:110px 0 120px var(--edge);max-width:calc(var(--edge) + min(664px,52vw - var(--pad)))}
 .eb{margin:0;display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:rgba(242,238,231,.72)}
 .eb::before{content:"";width:6px;height:6px;border-radius:50%;background:#ff8a3d;box-shadow:0 0 12px rgba(255,138,61,.8)}
 .hero .hh{margin:0;font-size:clamp(40px,5vw,80px);font-weight:600;line-height:.98;letter-spacing:-.03em;color:#f2eee7}
@@ -128,7 +128,7 @@ section{position:relative;padding-block:clamp(72px,9vw,128px)}
 .js .hero .hv{opacity:0;transform:scale(1.03);transition:opacity 1.4s ease,transform 2.4s cubic-bezier(.22,1,.36,1)}
 .js .hero.ready .rv,.js .hero.ready .hv{opacity:1;transform:none}
 .js .hero.ready .hh .ln>span{transform:none}
-@media(max-width:900px){.hgrid{max-width:none}}
+@media(max-width:900px){.hgrid{max-width:none;padding-right:var(--pad)}}
 @media(max-width:700px){
  .hv{bottom:auto;height:64svh}
  .hv video{object-position:64% 20%}
@@ -437,7 +437,7 @@ footer{margin-top:0}
 .crumbs a{color:rgba(242,238,231,.72)} .crumbs a:hover{color:var(--flame)}
 .hero.ip .veil{background:linear-gradient(90deg,rgba(11,11,13,.9) 0%,rgba(11,11,13,.55) 40%,rgba(11,11,13,.1) 62%),linear-gradient(to bottom,rgba(11,11,13,.35),transparent 20%,transparent 72%,rgba(11,11,13,.9))}
 .hero.cs .hv{background:radial-gradient(50% 60% at 78% 55%,rgba(255,74,28,.28),transparent 70%),radial-gradient(40% 50% at 95% 10%,rgba(42,75,255,.25),transparent 70%),#0d0d0d}
-.hero.cs .hv .frame{position:absolute;right:var(--pad);top:50%;width:min(46vw,780px);transform:translateY(-46%);border-radius:24px}
+.hero.cs .hv .frame{position:absolute;right:var(--edge);top:50%;width:min(46vw,780px);transform:translateY(-46%);border-radius:24px}
 .hero.cs .veil{background:linear-gradient(90deg,rgba(11,11,13,.92) 0%,rgba(11,11,13,.5) 34%,transparent 50%),linear-gradient(to bottom,rgba(11,11,13,.3),transparent 20%,transparent 78%,rgba(11,11,13,.85))}
 .stack.why .glass p{margin:10px 0 0;color:var(--mute);font-size:15px;line-height:1.6}
 .stack.why .glass h3{margin:0;font-size:19px;font-weight:500;letter-spacing:-.01em}
