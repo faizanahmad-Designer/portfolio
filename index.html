@@ -67,6 +67,7 @@ section{position:relative;padding-block:clamp(72px,9vw,128px)}
 <style>.skip{position:fixed;left:16px;top:-80px;z-index:10000;padding:12px 20px;border-radius:999px;background:#f2eee7;color:#0a0a0a;font-weight:600;text-decoration:none}.skip:focus{top:16px}</style>
 <style>.legal{align-items:center}.legal .pp{text-decoration:underline;text-underline-offset:3px;padding-block:12px}.legal .pp:hover{color:var(--ink)}</style>
 <style>.about .grid{grid-template-columns:minmax(240px,340px) minmax(0,1fr)}.me .label{margin:0 0 16px}.me figure{margin:0}.me img{width:100%;height:auto;border-radius:24px;border:1px solid var(--line)}.me figcaption{margin-top:12px;font-size:14px;color:var(--mute)}@media(max-width:800px){.about .grid{grid-template-columns:1fr}.me figure{max-width:340px}}</style>
+<link rel="stylesheet" href="/assets/nav.css">
 </head>
 <body>
 <a class="skip" href="#top">Skip to content</a>
@@ -170,10 +171,10 @@ section{position:relative;padding-block:clamp(72px,9vw,128px)}
 </style>
 <nav class="pill" aria-label="Main">
   <a class="lg" href="#top" aria-label="FA, back to top">FA</a>
+  <a href="#about">About</a>
   <a href="#services">Services</a>
   <a href="#work">Work</a>
   <a class="hm" href="#process">Process</a>
-  <a href="#about">About</a>
   <a class="cta" href="#contact">Contact Us</a>
 </nav>
 
@@ -650,13 +651,6 @@ const io = new IntersectionObserver(es => es.forEach(e => {
 }), { rootMargin: '0px 0px -10% 0px' });
 $$('.rv,[data-scr-view]').forEach(el => io.observe(el));
 
-/* ---------- active nav ---------- */
-const navLinks = $$('.pill a[href^="#"]:not(.lg)');
-const navIo = new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
-}), { rootMargin: '-45% 0px -50% 0px' });
-['services', 'work', 'process', 'about', 'contact'].forEach(id => navIo.observe(document.getElementById(id)));
-
 /* ---------- scroll-driven effects ---------- */
 const atmos = $('.atmos');
 const hero = $('#hero'), trk = $('#trk'), stepsEl = $('#steps');
@@ -901,5 +895,6 @@ footer{margin-top:0}
 .lnk{color:var(--flame)}.lnk:hover{text-decoration:underline}
 </style>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "20a02aa36dee45bc8c563b96b72675ae"}'></script><!-- End Cloudflare Web Analytics -->
+<script defer src="/assets/nav.js"></script>
 </body>
 </html>
