@@ -98,7 +98,7 @@ if (!RM) $$('.work .card').forEach(card => {
   const on = () => { v.preload = 'auto'; v.play().then(() => card.classList.add('playing')).catch(() => {}); };
   const off = () => { card.classList.remove('playing'); v.pause(); };
   if (matchMedia('(hover: hover)').matches) { card.addEventListener('mouseenter', on); card.addEventListener('mouseleave', off); }
-  else new IntersectionObserver(([e]) => e.isIntersecting ? on() : off(), { threshold: .6 }).observe(card);
+  else new IntersectionObserver(([e]) => e.isIntersecting ? on() : off(), { threshold: .35 }).observe(card);
 });
 /* case-study hero: preview plays on its own */
 if (!RM) $$('.hero.cs .frame').forEach(f => {
