@@ -34,6 +34,7 @@
 <meta name="twitter:title" content="Faizan Ahmad — Web Designer &amp; Developer">
 <meta name="twitter:description" content="WordPress &amp; Elementor websites, WooCommerce and Shopify stores, SEO and AI automation.">
 <meta name="twitter:image" content="https://faizan-ahmad.pages.dev/assets/og-image.jpg">
+<link rel="preload" as="image" href="assets/hero-breath-m.webp" media="(max-width: 700px)" fetchpriority="high">
 <link rel="preload" href="assets/fonts/doto-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -223,13 +224,14 @@ section{position:relative;padding-block:clamp(72px,9vw,128px)}
 </style>
 <section class="hero" id="hero" aria-label="Introduction">
   <div class="hv">
-    <video id="heroVid" autoplay muted loop playsinline preload="auto" poster="assets/hero-breath-poster.jpg" aria-label="Faizan Ahmad, freelance web designer and developer"></video>
+    <video id="heroVid" autoplay muted loop playsinline preload="auto" aria-label="Faizan Ahmad, freelance web designer and developer"></video>
     <script>
     /* Pick the hero video in JS: browsers before Chrome 120 ignore media="" on video sources and would play the phone crop on laptops. */
     (() => {
       const v = document.getElementById('heroVid'), q = matchMedia('(max-width: 700px)');
-      const pick = () => { v.src = q.matches ? 'assets/hero-breath-m.mp4' : 'assets/hero-breath.mp4'; };
-      pick();
+      const pick = () => { v.poster = q.matches ? 'assets/hero-breath-m.webp' : 'assets/hero-breath-poster.jpg'; v.src = q.matches ? 'assets/hero-breath-m.mp4' : 'assets/hero-breath.mp4'; };
+      // phones: the still first frame shows at once and the video loads after the page, so nothing waits for it
+      if (q.matches) { v.poster = 'assets/hero-breath-m.webp'; v.dataset.late = '1'; addEventListener('load', () => setTimeout(pick, 300), { once: true }); } else pick();
       if (q.addEventListener) q.addEventListener('change', pick);
     })();
     </script>
@@ -259,7 +261,7 @@ section{position:relative;padding-block:clamp(72px,9vw,128px)}
   const fire = () => { if (fired) return; fired = true; document.documentElement.dataset.dots = '1'; document.dispatchEvent(new Event('dots:ready')); };
   const finish = () => { if (!(vidReady && counted)) return; if (preOn) { pre.classList.add('done'); setTimeout(fire, 520); setTimeout(() => pre.remove(), 1500); } else fire(); };
   if (preOn) {
-    const n = document.getElementById('preN'), bar = document.getElementById('preBar'), t0 = performance.now(), D = 1500;
+    const n = document.getElementById('preN'), bar = document.getElementById('preBar'), t0 = performance.now(), D = v.dataset.late ? 900 : 1500;
     const step = now => { const p = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - p, 3);
       n.textContent = Math.round(e * 100); bar.style.setProperty('--p', e.toFixed(3));
       if (p < 1) requestAnimationFrame(step); else { counted = true; finish(); } };
@@ -268,7 +270,7 @@ section{position:relative;padding-block:clamp(72px,9vw,128px)}
   }
   const go = () => { vidReady = true; finish(); };
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); go(); return; }
-  if (v.readyState >= 2) go(); else { v.addEventListener('loadeddata', go, { once: true }); setTimeout(go, 2500); }
+  if (v.readyState >= 2 || v.dataset.late) go(); else { v.addEventListener('loadeddata', go, { once: true }); setTimeout(go, 2500); }
   // pause when the hero is off screen
   new IntersectionObserver(([e]) => { e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }, { threshold: .01 }).observe(v);
 })();
@@ -719,7 +721,8 @@ function onScroll() {
   const n = Math.round(p * ws.length);
   if (n !== lit) { lit = n; ws.forEach((w, i) => w.classList.toggle('lit', RM || i < n)); }
   const s = stepsEl.getBoundingClientRect();
-  trk.parentNode.style.setProperty('--p', Math.max(0, Math.min(1, (vh * .8 - s.top) / (s.height * .9))).toFixed(3));
+  const sp = Math.max(0, Math.min(1, (vh * .8 - s.top) / (s.height * .9))).toFixed(3);
+  if (sp !== trk.dataset.p) { trk.dataset.p = sp; trk.parentNode.style.setProperty('--p', sp); }
   atmos.classList.toggle('on', scrollY > vh * .5);
 }
 addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
