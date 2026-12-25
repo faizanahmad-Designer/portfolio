@@ -42,7 +42,8 @@ function onScroll() {
   }
   if (stepsEl && trk) {
     const s = stepsEl.getBoundingClientRect();
-    trk.parentNode.style.setProperty('--p', Math.max(0, Math.min(1, (vh * .8 - s.top) / (s.height * .9))).toFixed(3));
+    const sp = Math.max(0, Math.min(1, (vh * .8 - s.top) / (s.height * .9))).toFixed(3);
+  if (sp !== trk.dataset.p) { trk.dataset.p = sp; trk.parentNode.style.setProperty('--p', sp); }
   }
   if (atmos) atmos.classList.toggle('on', scrollY > vh * .5);
 }
@@ -124,7 +125,7 @@ const hv = $('#heroVid');
 if (hv) {
   if (RM) { hv.removeAttribute('autoplay'); hv.pause(); enter(); }
   else {
-    if (hv.readyState >= 2) setTimeout(enter, 150); else { hv.addEventListener('loadeddata', enter, { once: true }); }
+    if (hv.readyState >= 2 || hv.dataset.late) setTimeout(enter, 150); else { hv.addEventListener('loadeddata', enter, { once: true }); }
     new IntersectionObserver(([e]) => { e.isIntersecting ? hv.play().catch(() => {}) : hv.pause(); }, { threshold: .01 }).observe(hv);
   }
 }
