@@ -14,8 +14,17 @@ nav.pill .cta:not(.on):hover{background:rgba(255,255,255,.08);color:var(--ink)}
  .pr,.own{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
  .pr{background:rgba(10,9,9,.86)!important}
  .top .av b{animation:none!important;position:relative}
- .top .av b::after{content:"";position:absolute;inset:0;border-radius:50%;background:#3ddc84;opacity:.6;animation:pulse-m 2s infinite}
+ .top .av b::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;border-radius:50%;background:#3ddc84;opacity:.6;animation:pulse-m 2s infinite}
  .hero .hh .mutd{animation-timing-function:steps(50,end)!important}
 }
 @keyframes pulse-m{70%,100%{transform:scale(3.2);opacity:0}}
 @media(prefers-reduced-motion:reduce){.top .av b::after{animation:none!important;opacity:0}}
+
+/* older Safari (before 15) has no aspect-ratio: hold the shapes another way */
+@supports not (aspect-ratio:1/1){
+ .frame::before{content:"";display:block;padding-top:77.5%}
+ .phone::before{content:"";float:left;padding-top:205%}
+ .brow img{height:auto!important}
+ .ph{height:0;padding-bottom:206%!important}
+ .ph>.scr{position:absolute!important;top:9px;right:9px;bottom:9px;left:9px;width:auto!important;height:auto!important}
+}
