@@ -25,3 +25,7 @@ Plain HTML, CSS and JavaScript, with no build step. Fonts: Doto and Inter Tight 
 - [Website lessons from two door repair companies in the UAE](https://faizan-ahmad.pages.dev/blog/website-lessons-door-repair-companies-uae/)
 
 The site deploys to Cloudflare Pages from the main branch.
+
+## Copyright
+
+Copyright (c) 2026 Faizan Ahmad. All rights reserved. See [LICENSE](LICENSE). Please do not reuse the design, text or photos without written permission.
