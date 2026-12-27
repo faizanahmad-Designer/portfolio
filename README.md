@@ -1,21 +1,27 @@
-# Faizan Ahmad — Portfolio website
+# Faizan Ahmad, website designer and developer in Lahore
 
-Static site: plain HTML, CSS and JavaScript. No build step, no paid assets.
+Source of my portfolio website: https://faizan-ahmad.pages.dev/
 
-## Replace the hero portrait
-1. Export your photo as WebP (or JPG), portrait 4:5 ratio, about 1200 x 1500 px, under ~250 KB.
-2. Save it as `assets/portrait.webp` (same name). The placeholder disappears automatically.
-   (If you use a JPG, also change `assets/portrait.webp` to `assets/portrait.jpg` in index.html.)
-3. Best look: dark or plain background, face in the upper third, soft side light.
+Plain HTML, CSS and JavaScript, with no build step. Fonts: Doto and Inter Tight (SIL Open Font License), self-hosted in assets/fonts.
 
-## Add a project
-In index.html, copy one `<a class="card ...">` block inside the Work section, change the
-link, screenshots (`assets/...`), title, text and tags. Delete the "Your project could be next"
-slot when you have 3+ real projects.
+## Pages
 
-## Deploy free on Cloudflare Pages
-Upload this whole folder (index.html + assets/) to a GitHub repo, then in Cloudflare Pages:
-Create project → Connect to Git → pick the repo → Framework preset: None → Build command: empty
-→ Output directory: `/` → Deploy.
+- [Website designer in Lahore](https://faizan-ahmad.pages.dev/web-designer-lahore/)
+- [Website designer in Pakistan](https://faizan-ahmad.pages.dev/website-designer-pakistan/)
+- [WordPress developer in Lahore](https://faizan-ahmad.pages.dev/wordpress-developer-lahore/)
+- [Shopify and WooCommerce store designer in Pakistan](https://faizan-ahmad.pages.dev/shopify-store-designer-pakistan/)
+- [Website design cost in Pakistan](https://faizan-ahmad.pages.dev/website-design-cost-pakistan/)
 
-Fonts: Doto and Inter Tight (SIL Open Font License), self-hosted in assets/fonts.
+## Client work
+
+- [Al Raha Doors, Sharjah](https://faizan-ahmad.pages.dev/work/al-raha-doors/)
+- [Bab Al Rabi Doors, Dubai](https://faizan-ahmad.pages.dev/work/bab-al-rabi-doors/)
+
+## Articles
+
+- [Website banwane ka kharcha Pakistan mein](https://faizan-ahmad.pages.dev/blog/website-banwane-ka-kharcha-pakistan/)
+- [What a WordPress website costs every year in Pakistan](https://faizan-ahmad.pages.dev/blog/wordpress-website-yearly-cost-pakistan/)
+- [7 questions to ask a freelance website designer](https://faizan-ahmad.pages.dev/blog/questions-to-ask-a-freelance-website-designer/)
+- [Website lessons from two door repair companies in the UAE](https://faizan-ahmad.pages.dev/blog/website-lessons-door-repair-companies-uae/)
+
+The site deploys to Cloudflare Pages from the main branch.
