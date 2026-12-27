@@ -77,20 +77,23 @@ $$('.copy').forEach(b => b.addEventListener('click', async () => {
   catch { b.textContent = 'Select & copy'; }
   setTimeout(() => b.textContent = 'Copy', 1800);
 }));
-function brief(){
+function brief(byMail){
   const n = $('#fName').value.trim(), m = $('#fMail').value.trim(), d = $('#fMsg').value.trim(), t = $('#fType').value;
-  if (!n || !/^\S+@\S+\.\S+$/.test(m) || !d) { $('#fStatus').textContent = 'Please add your name, a valid email and a few project details.'; return null; }
-  return { t, body: `Hi Faizan, I'd like to start a project.\n\nName: ${n}\nEmail: ${m}\nService: ${t}\n\n${d}` };
+  const okMail = /^\S+@\S+\.\S+$/.test(m);
+  const miss = !n ? ['#fName', 'Please add your name.'] : m && !okMail ? ['#fMail', 'Please check your email address.'] : byMail && !m ? ['#fMail', 'Please add your email so I can reply.'] : !d ? ['#fMsg', 'Please add a few words about your project.'] : null;
+  ['#fName', '#fMail', '#fMsg'].forEach(s => $(s).removeAttribute('aria-invalid'));
+  if (miss) { $('#fStatus').textContent = miss[1]; $(miss[0]).setAttribute('aria-invalid', 'true'); $(miss[0]).focus(); return null; }
+  return { t, body: `Hi Faizan, I'd like to start a project.\n\nName: ${n}\n${m ? `Email: ${m}\n` : ''}Service: ${t}\n\n${d}` };
 }
 if ($('#form')) {
   $('#form').addEventListener('submit', e => {
     e.preventDefault();
     const b = brief(); if (!b) return;
     window.open(`https://wa.me/923282666698?text=${encodeURIComponent(b.body)}`, '_blank', 'noopener');
-    $('#fStatus').textContent = 'WhatsApp should open with your message — just press send.';
+    $('#fStatus').textContent = 'WhatsApp should open with your message. Just press send.';
   });
   $('#fEmail').addEventListener('click', () => {
-    const b = brief(); if (!b) return;
+    const b = brief(true); if (!b) return;
     location.href = `mailto:Faixan4488@gmail.com?subject=${encodeURIComponent('Project enquiry — ' + b.t)}&body=${encodeURIComponent(b.body)}`;
   });
 }

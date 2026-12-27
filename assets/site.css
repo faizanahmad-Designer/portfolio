@@ -450,7 +450,7 @@ footer{margin-top:0}
 .full img{display:block;width:100%;height:auto;border-radius:14px}
 .work .grid.one{grid-template-columns:minmax(0,1fr)}
 .work .grid.one .card{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:center}
-.lnk{color:var(--flame)} .lnk:hover{text-decoration:underline}
+.lnk{color:var(--flame);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}.lnk:hover{text-decoration-thickness:2px}form [aria-invalid="true"]{border-color:var(--flame)}
 @media(max-width:1000px){.about .facts.f5{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:800px){.work .grid.one .card{grid-template-columns:1fr}}
 @media(max-width:1000px){
