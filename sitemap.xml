@@ -7,6 +7,11 @@
     <image:image><image:loc>https://faizan-ahmad.pages.dev/assets/og-image.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://faizan-ahmad.pages.dev/about/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <image:image><image:loc>https://faizan-ahmad.pages.dev/assets/faizan-ahmad-web-designer-lahore.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://faizan-ahmad.pages.dev/web-designer-lahore/</loc>
     <lastmod>2026-12-27</lastmod>
   </url>
