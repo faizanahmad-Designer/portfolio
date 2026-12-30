@@ -299,6 +299,128 @@ section{position:relative;padding-block:clamp(72px,9vw,128px)}
     <div class="rv"><p>You talk to me from the first message until the website is live. I do the design, the building and the SEO myself, and you see each change before it goes online.</p><a class="btn solid mag" href="#contact">Let's talk <span class="ar">→</span></a></div>
   </div>
 </section>
+<!-- Try your website: live preview tool -->
+<style>
+#try{padding-block:clamp(64px,8vw,120px)}
+#try .th{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:20px 48px;align-items:end;margin-bottom:clamp(28px,4vw,52px)}
+#try h2{margin:0;font-size:clamp(34px,5.6vw,84px);line-height:.98}
+#try h2 span{display:block}#try h2 .dim{color:rgba(242,238,231,.4)}
+#try .th p{margin:0;font-size:16px;color:rgba(242,238,231,.8)}
+.tg{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center}
+.tc label,.tc legend{display:block;padding:0;margin:0 0 10px;font-size:15px;font-weight:500}
+.tc fieldset{border:0;margin:26px 0 0;padding:0}
+#t-name{width:100%;height:56px;padding:0 18px;border-radius:14px;border:1px solid rgba(242,238,231,.38);background:rgba(6,6,6,.72);font-size:18px;color:var(--ink)}
+#t-name::placeholder{color:rgba(242,238,231,.6)}
+#t-name:focus{outline:2px solid var(--flame);outline-offset:2px}
+.tt{display:flex;flex-wrap:wrap;gap:8px}
+.tt button{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid rgba(242,238,231,.24);background:rgba(6,6,6,.6);font-size:15px;cursor:pointer;transition:background .25s,color .25s}
+.tt button:hover{border-color:var(--ink)}
+.tt button[aria-pressed=true]{background:var(--ink);color:#0b0b0d;border-color:var(--ink)}
+.ts{display:flex;gap:10px}
+.ts button{width:44px;height:44px;border-radius:50%;border:3px solid #0b0b0d;box-shadow:0 0 0 1px rgba(242,238,231,.35);cursor:pointer;transition:transform .25s}
+.ts button:hover{transform:scale(1.08)}.ts button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+#t-go{display:flex;justify-content:center;align-items:center;min-height:56px;margin-top:30px;border-radius:999px;background:var(--ink);color:#0b0b0d;font-weight:600;font-size:16px;transition:transform .3s}
+#t-go:hover{transform:scale(1.02)}
+.tn{margin:14px 0 0;font-size:14px;line-height:1.5;color:rgba(242,238,231,.72)}
+/* devices */
+.tv{position:relative;perspective:1600px;padding:0 9% 7% 0}
+.tl{position:relative;transform-style:preserve-3d;transform:rotateX(var(--rx,4deg)) rotateY(var(--ry,-9deg));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.lap{border-radius:18px 18px 6px 6px;padding:1.6% 1.6% 2.2%;background:linear-gradient(160deg,#4a4a4e,#1a1a1c 30%,#0c0c0d);box-shadow:0 60px 90px -30px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.14)}
+.lap::after{content:"";position:absolute;left:-5%;right:-5%;top:100%;height:3.2%;border-radius:2px 2px 16px 16px;background:linear-gradient(#77777c,#2a2a2d 45%,#121213)}
+.scr{position:relative;overflow:hidden;border-radius:9px;background:#fff;container-type:inline-size}
+.lap .scr{aspect-ratio:16/10}
+.pho{position:absolute;right:-8.5%;bottom:-10%;width:21%;padding:1.1%;border-radius:clamp(14px,2.2vw,30px);background:linear-gradient(150deg,#58585d,#111 40%);box-shadow:0 40px 60px -16px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.18);transform:translateZ(90px)}
+.pho .scr{aspect-ratio:9/18.6;border-radius:clamp(11px,1.8vw,24px)}
+/* the site inside, sized in container units */
+.w{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--b);color:var(--k);font:400 1.75cqw/1.45 var(--sans);transition:background .6s,color .6s}
+.w *{margin:0}
+.w .n{display:flex;align-items:center;justify-content:space-between;gap:3cqw;padding:2.4cqw 4cqw}
+.w .n b{font-size:2.3cqw;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.w .n span{display:flex;gap:2.6cqw;flex:none;font-size:1.5cqw}
+.w .h{position:relative;flex:1;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:2cqw;padding:0 11cqw 0 4cqw}
+.w.mid .h{padding-inline:4cqw}
+.w h3{font-size:6.3cqw;line-height:1;letter-spacing:-.035em;font-weight:700;color:inherit}
+.w .h p{margin:2cqw 0 2.6cqw;max-width:36cqw;font-size:1.9cqw}
+.w .c{display:inline-block;padding:1.3cqw 2.8cqw;border-radius:9cqw;background:var(--m);color:var(--o);font-weight:600;font-size:1.75cqw}
+.w .a{align-self:end;height:100%;min-height:0;display:flex;align-items:flex-end;justify-content:center}
+.w .a svg{display:block;width:100%;height:100%;max-height:41cqw}
+.w .s{display:grid;grid-template-columns:repeat(3,1fr);background:var(--m);color:var(--o)}
+.w .s div{padding:2.1cqw 4cqw;font-weight:600;font-size:2cqw}.w .s div+div{border-left:1px solid color-mix(in srgb,var(--o) 25%,transparent)}
+.w .s i{display:block;font-style:normal;font-weight:400;font-size:1.45cqw}
+.w.dk{background:var(--d);color:#fff}
+.w.mid .h{grid-template-columns:1fr;text-align:center;align-content:space-between;justify-items:center;padding-top:1cqw;gap:0}.w.mid .h p{margin:1.2cqw auto 1.6cqw;max-width:60cqw}.w.mid .a{height:23cqw;width:60cqw}.w.mid .a svg{max-height:23cqw}
+.w.mb{font-size:5cqw}.w.mb .n{padding:9cqw 6cqw 4cqw}.w.mb .n b{font-size:6.6cqw}.w.mb .n span{width:7cqw;height:4.4cqw;border-block:.9cqw solid;font-size:0}
+.w.mb .h,.w.mb.mid .h{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);text-align:left;justify-items:start;padding:2cqw 6cqw 0;gap:3cqw}
+.w.mb h3{font-size:14cqw}.w.mb .h p,.w.mb.mid .h p{font-size:5.2cqw;margin:4cqw 0 5cqw;max-width:none}.w.mb .c{font-size:5.4cqw;padding:3.4cqw 7cqw}
+.w.mb .a,.w.mb.mid .a{width:100%;height:100%}.w.mb .a svg,.w.mb.mid .a svg{max-height:none}
+.w.mb .s{grid-template-columns:1fr}.w.mb .s div{padding:3.6cqw 6cqw;font-size:5.6cqw}.w.mb .s div+div{display:none}.w.mb .s i{font-size:4.6cqw}
+/* build-in and small life in the drawings */
+.go .n{animation:tdn .5s both}.go h3{animation:tup .7s .1s both cubic-bezier(.2,.8,.2,1)}.go .h p{animation:tup .7s .2s both}.go .c{animation:tup .7s .3s both}.go .a{animation:tar .9s .15s both cubic-bezier(.2,.8,.2,1)}.go .s div{animation:tup .6s .4s both}
+@keyframes tdn{from{opacity:0;transform:translateY(-60%)}}@keyframes tup{from{opacity:0;transform:translateY(40%)}}@keyframes tar{from{opacity:0;transform:translateY(14%) scale(.92)}}
+.dor{animation:dor 5s 1s infinite cubic-bezier(.6,0,.3,1)}@keyframes dor{0%,15%{transform:none}45%,75%{transform:translateY(-74px)}100%{transform:none}}
+.stm{animation:stm 3.4s infinite ease-in-out}.stm+.stm{animation-delay:-1.3s}@keyframes stm{0%{opacity:0;transform:translateY(12px)}50%{opacity:1}100%{opacity:0;transform:translateY(-16px)}}
+.sn1,.sn2{transform-box:view-box;transform-origin:150px 118px;animation:sn1 1.8s infinite ease-in-out}.sn2{animation-name:sn2}@keyframes sn1{50%{transform:rotate(13deg)}}@keyframes sn2{50%{transform:rotate(-13deg)}}
+.bt{transform-box:fill-box;transform-origin:center;animation:bt 1.6s infinite}@keyframes bt{0%,40%,100%{transform:none}15%{transform:scale(1.09)}}
+.sw{transform-box:view-box;transform-origin:150px 20px;animation:sw 4s infinite ease-in-out}@keyframes sw{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@media(max-width:900px){#try .th,.tg{grid-template-columns:minmax(0,1fr)}.tv{order:-1;padding:0 11% 9% 2%}.pho{width:24%}}
+@media(max-width:600px){.lap{padding:1.8%;border-radius:12px 12px 4px 4px}.tv{padding:0 13% 13% 0}.pho{width:31%;right:-15%;bottom:-20%}}
+</style>
+<section id="try" aria-labelledby="t-h">
+  <div class="wrap">
+    <div class="th"><h2 class="dot" id="t-h"><span class="dim">See your website</span><span>right now</span></h2>
+    <p>Type your business name and watch a first idea appear on a laptop and a phone.</p></div>
+    <div class="tg">
+      <div class="tc">
+        <label for="t-name">Your business name</label>
+        <input id="t-name" type="text" maxlength="26" autocomplete="organization" placeholder="For example, Noor Salon">
+        <fieldset><legend>What do you do?</legend><div class="tt" id="t-type"></div></fieldset>
+        <fieldset><legend>Main colour</legend><div class="ts" id="t-col"></div></fieldset>
+        <a id="t-go" href="https://wa.me/923282666698" target="_blank" rel="noopener">Send this idea on WhatsApp</a>
+        <p class="tn">This is a quick sketch. I design the real website around your business. Nothing you type is saved here.</p>
+      </div>
+      <div class="tv" id="t-view" aria-hidden="true"><div class="tl"><div class="lap"><div class="scr" id="t-d"></div></div><div class="pho"><div class="scr" id="t-m"></div></div></div></div>
+    </div>
+  </div>
+</section>
+<script>
+{
+const $=i=>document.getElementById(i),R=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const V=(b,x)=>`<svg viewBox="0 0 300 240" preserveAspectRatio="xMidYMax meet">${x}</svg>`;
+const T={
+ salon:{l:'Salon',e:'Noor Salon',c:0,k:'',h:'Your next look starts here',p:'Cuts, colour and bridal styling by appointment.',b:'Book a chair',s:[['Haircut','Wash and style'],['Colour','Patch test first'],['Bridal','Trial included']],
+  a:`<path d="M50 240V120a100 100 0 0 1 200 0v120z" fill="var(--m)"/><path d="M70 240V122a80 80 0 0 1 160 0v118z" fill="var(--s)"/><path d="M98 240q-8-96 52-112 60 16 52 112z" fill="var(--d)" opacity=".16"/><g fill="none" stroke="var(--d)" stroke-width="9" stroke-linecap="round"><g class="sn1"><path d="M150 118 122 34"/><circle cx="168" cy="172" r="19"/><path d="m150 118 12 36"/></g><g class="sn2"><path d="M150 118 178 34"/><circle cx="132" cy="172" r="19"/><path d="m150 118-12 36"/></g></g><circle cx="150" cy="118" r="6" fill="var(--b)"/>`},
+ food:{l:'Restaurant',e:'Chai House',c:1,k:'dk mid',h:'Fresh from our kitchen',p:'Lunch, dinner and home delivery every day.',b:'See the menu',s:[['Lunch','From noon'],['Dinner','Until late'],['Delivery','On WhatsApp']],
+  a:`<ellipse cx="150" cy="226" rx="142" ry="14" fill="#000" opacity=".35"/><path d="M20 150h260q-6 74-84 82h-92q-78-8-84-82z" fill="var(--m)"/><path d="M150 150h130q-6 74-84 82h-46z" fill="#000" opacity=".14"/><ellipse cx="150" cy="150" rx="130" ry="25" fill="var(--s)"/><ellipse cx="150" cy="152" rx="112" ry="18" fill="#c8702c"/><g fill="#f6e3b4"><circle cx="110" cy="150" r="10"/><circle cx="188" cy="154" r="12"/><circle cx="150" cy="146" r="8"/></g><g fill="#5f9a3c"><path d="M128 156q12-16 24 0-12 8-24 0zM206 146q10-12 20 2-12 6-20-2zM74 152q10-12 20 0-10 7-20 0z"/></g><g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".7"><path class="stm" d="M118 112q-16-20 0-40t0-40"/><path class="stm" d="M180 108q-16-20 0-40t0-40"/></g>`},
+ clinic:{l:'Clinic',e:'City Dental',c:2,k:'',h:'Care close to home',p:'Book a visit in a minute, without waiting on the phone.',b:'Book a visit',s:[['Check-ups','Every weekday'],['Treatment','Clear prices'],['Children','Gentle visits']],
+  a:`<circle cx="150" cy="140" r="128" fill="var(--s)"/><path class="bt" d="M150 74c-30-32-86-14-80 34 5 40 14 96 34 106 22 8 18-52 46-52s24 60 46 52c20-10 29-66 34-106 6-48-50-66-80-34z" fill="#fff" stroke="var(--m)" stroke-width="9"/><path d="M96 98q8-20 28-16" fill="none" stroke="var(--m)" stroke-width="8" stroke-linecap="round" opacity=".45"/><circle cx="238" cy="62" r="32" fill="var(--m)"/><path d="M238 46v32M222 62h32" stroke="var(--o)" stroke-width="9" stroke-linecap="round"/>`},
+ repair:{l:'Repairs',e:'Prime Doors',c:3,k:'dk',h:'Stuck door? We fix it',p:'Repair and installation for homes and shops.',b:'Call us now',s:[['Repair','Same number, any day'],['Installation','Measured on site'],['Service','Yearly check']],
+  a:`<defs><clipPath id="IDc"><path d="M66 112h168v128H66z"/></clipPath></defs><path d="M20 84 150 14l130 70v156H20z" fill="var(--s)"/><path d="M150 14l130 70v156H150z" fill="#000" opacity=".08"/><path d="M8 88 150 10l142 78-8 14L150 28 16 102z" fill="var(--m)"/><path d="M66 112h168v128H66z" fill="#16181c"/><path d="M92 240v-34q0-10 10-12l14-26q4-8 14-8h40q10 0 14 8l14 26q10 2 10 12v34z" fill="var(--m)"/><path d="M122 192l10-20h36l10 20z" fill="#d9e6ee"/><circle cx="108" cy="212" r="7" fill="#ffe9a8"/><circle cx="192" cy="212" r="7" fill="#ffe9a8"/><g clip-path="url(#IDc)"><g class="dor"><path d="M66 112h168v128H66z" fill="#eceff2"/><path d="M66 144h168M66 176h168M66 208h168" stroke="#b3bac2" stroke-width="4"/><path d="M136 222h28" stroke="#6b737c" stroke-width="7" stroke-linecap="round"/></g></g>`},
+ shop:{l:'Shop',e:'Zari Boutique',c:0,k:'mid',h:'New in this week',p:'Order online and pay the way you like.',b:'Shop now',s:[['Dresses','New arrivals'],['Shawls','Hand finished'],['Gifts','Wrapped for you']],
+  a:`<path d="M10 20h280" stroke="var(--d)" stroke-width="7" stroke-linecap="round"/><g class="sw"><path d="M150 20v16l-34 18h68l-34-18" fill="none" stroke="var(--d)" stroke-width="5"/><path d="m116 54-26 34 22 14v26l-26 104h128l-26-104v-26l22-14-26-34q-34 26-68 0z" fill="var(--m)"/><path d="m150 66 34-12 26 34-22 14v26l26 104h-64z" fill="#000" opacity=".12"/><path d="M112 128h76" stroke="var(--s)" stroke-width="8"/></g><g><path d="M54 20v14L30 48h48L54 34" fill="none" stroke="var(--d)" stroke-width="4"/><path d="M30 48h48l8 130H22z" fill="var(--d)"/><path d="M246 20v14l-24 14h48l-24-14" fill="none" stroke="var(--d)" stroke-width="4"/><path d="M222 48h48l8 130h-64z" fill="var(--s)"/><path d="M218 112h56M216 146h60" stroke="var(--m)" stroke-width="6"/></g>`}
+};
+const C=[['Rose','#c2255c','#fff','#ffdbe6','#fff8f9','#3d0a20'],['Orange','#ff7a2f','#1c0b02','#ffe1cc','#fffaf5','#24100a'],['Blue','#1f5eff','#fff','#d8e4ff','#f8faff','#0a1740'],['Yellow','#ffc928','#1b1500','#f4ecd8','#fffdf4','#1d2126'],['Green','#0e8f5b','#fff','#d3f0e2','#f7fdfa','#06281c']];
+let ty='salon',co=0,name='',shown='Noor Salon',auto=!R,tm;
+const site=(m)=>{const t=T[ty];return `<div class="w ${t.k} ${m?'mb':''} go"><div class="n"><b data-n></b><span>${m?'':'<em style="font-style:normal">Services</em><em style="font-style:normal">About</em><em style="font-style:normal">Contact</em>'}</span></div><div class="h"><div><h3>${t.h}</h3><p>${t.p}</p><span class="c">${t.b}</span></div><div class="a">${V(0,t.a.replace(/IDc/g,m?'t-cm':'t-cd'))}</div></div><div class="s">${t.s.map(x=>`<div>${x[0]}<i>${x[1]}</i></div>`).join('')}</div></div>`};
+const paint=()=>{const c=C[co];for(const e of [$('t-d'),$('t-m')])['m','o','s','b','d'].forEach((k,i)=>e.style.setProperty('--'+k,c[i+1])),e.style.setProperty('--k',c[5]);
+ document.querySelectorAll('#t-type button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===ty));document.querySelectorAll('#t-col button').forEach((b,i)=>b.setAttribute('aria-pressed',i===co));link()};
+const say=()=>document.querySelectorAll('#t-view [data-n]').forEach(e=>e.textContent=shown||'\u00a0');
+const build=()=>{$('t-d').innerHTML=site(0);$('t-m').innerHTML=site(1);say();paint()};
+const link=()=>{$('t-go').href='https://wa.me/923282666698?text='+encodeURIComponent(`Hi Faizan, I tried the website preview on your site.${name?`\nBusiness: ${name}`:''}\nType: ${T[ty].l}\nColour: ${C[co][0]}\nCan you send me a fixed quote?`)};
+$('t-type').innerHTML=Object.entries(T).map(([k,t])=>`<button type="button" data-t="${k}">${t.l}</button>`).join('');
+$('t-col').innerHTML=C.map((c,i)=>`<button type="button" data-c="${i}" aria-label="${c[0]}" title="${c[0]}" style="background:${c[1]}"></button>`).join('');
+const stop=()=>{auto=false;clearTimeout(tm)};
+const own=()=>{shown=name||T[ty].e;say()};
+$('t-type').onclick=e=>{const b=e.target.closest('button');if(!b)return;stop();ty=b.dataset.t;co=T[ty].c;shown=name||T[ty].e;build()};
+$('t-col').onclick=e=>{const b=e.target.closest('button');if(!b)return;stop();co=+b.dataset.c;own();paint()};
+$('t-name').oninput=e=>{stop();name=e.target.value.trim();own();link()};
+$('t-name').onfocus=()=>{stop();own()};
+const cyc=()=>{if(!auto)return;const k=Object.keys(T);ty=k[(k.indexOf(ty)+1)%k.length];co=T[ty].c;shown='';build();const full=T[ty].e;let i=0;
+ const type=()=>{if(!auto)return;shown=full.slice(0,++i);say();tm=setTimeout(i<full.length?type:cyc,i<full.length?70:3600)};tm=setTimeout(type,500)};
+build();
+if(auto){const io=new IntersectionObserver(x=>{clearTimeout(tm);if(auto&&x[0].isIntersecting)tm=setTimeout(cyc,2600)},{threshold:.25});io.observe($('t-view'))}
+if(!R&&matchMedia('(hover:hover)').matches){const v=$('t-view');v.onpointermove=e=>{const b=v.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;v.style.setProperty('--ry',(-9+x*16)+'deg');v.style.setProperty('--rx',(4-y*10)+'deg')};v.onpointerleave=()=>{v.style.removeProperty('--ry');v.style.removeProperty('--rx')}}
+}
+</script>
 
 <!-- ABOUT -->
 <style>
